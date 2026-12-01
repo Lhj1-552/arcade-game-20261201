@@ -1,0 +1,11 @@
+Build brief for the make.fun bounty "Make the best arcade game"
+(slug best-arcade-game-20261201-2000, $100, deadline 2026-12-02T20:00:00Z).
+
+THE GAME — "Void Harvest": you pilot a small harvester ship in a collapsing starfield.
+- Rule learned in 10 seconds: collect glowing star-seeds, blast void shards. WASD / arrow keys move, mouse aims, click or hold to shoot, Space dashes (brief invulnerability, short cooldown), P pauses, R instantly restarts, M mutes.
+- Depth: seeds collected in quick succession build a combo multiplier; destroying a shard at close range pays bonus points ("risk pays"); waves escalate in readable patterns (wave 1 slow drifters, then chasers, then splitters that break into two, then fast weavers); every 5th wave a "surge" with denser patterns.
+- 3 lives (ship icons). Losing a life: brief invulnerability + clear nearby shards so the death's cause is readable. Game over shows final score, wave reached, best score, and restart prompt.
+- HUD must show: SCORE at the top centre, LIVES as ship icons in the top-left corner, WAVE number top-right, combo meter under the score. Title screen with the name, how to play, and best score.
+- Original art/sound/names only — geometric neon shapes drawn on canvas, synthesised WebAudio effects (shoot, pickup, explosion, dash, wave start). No copied game, no network, no localStorage, no WebGL, no external files.
+- Deterministic: seeded RNG, `?seed=N` fixes the field. `?shot=start|play|wave|end&seed=1` must stage screenshot scenes through the real game rules (start = title screen; play = mid-wave action with score/lives/wave visible; wave = a later wave, denser; end = game-over screen showing a final score).
+- Structure (split by job, named for what they do): game/index.html, game/styles.css, game/src/config.js (tuning + palette), game/src/rng.js (seeded random), game/src/audio.js (synth SFX), game/src/input.js (keyboard + mouse), game/src/world.js (rules/state: seeds, shards, waves, combo, lives), game/src/render.js (canvas drawing + HUD), game/src/shots.js (the four staged scenes), game/src/main.js (boot + fixed-step loop). 1280x720 logical field, canvas scales to window.
